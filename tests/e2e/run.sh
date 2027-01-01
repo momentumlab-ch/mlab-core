@@ -96,7 +96,7 @@ weval() {
 
 wp core install --url="$BASE" --title=E2E --admin_user=admin --admin_password=admin-e2e-pass --admin_email=admin@example.com --skip-email >/dev/null || { echo "WordPress install failed"; exit 1; }
 wp plugin activate mlab-core >/dev/null || { echo "Plugin activation failed"; exit 1; }
-wp option update mlab_core_license_key MLAB-GOOD >/dev/null
+wp option update mlab_license_key MLAB-GOOD >/dev/null
 
 start_mock() {
 	MOCK_ZIP="$FIX/demo-plugin.zip" MOCK_BASE="$MOCK" php -S "127.0.0.1:${MOCK_PORT}" "$PLUGIN_DIR/tests/e2e/mock-server.php" >"$WORK/mock.log" 2>&1 &
@@ -124,7 +124,7 @@ check() { # name, ok(0/1)
 JAR="$WORK/jar"
 curl -s -c "$JAR" -b "wordpress_test_cookie=WP%20Cookie%20check" -o /dev/null \
 	--data-urlencode "log=admin" --data-urlencode "pwd=admin-e2e-pass" -d "wp-submit=Log+In" "$BASE/wp-login.php"
-page() { curl -s -b "$JAR" "$BASE/wp-admin/admin.php?page=mlab-core"; }
+page() { curl -s -b "$JAR" "$BASE/wp-admin/admin.php?page=mlab-core-plugins"; }
 # post_action <action> <slug>: reads the nonce from the page like a browser would; prints the HTTP status.
 post_action() {
 	local nonce
@@ -137,7 +137,7 @@ out=$(weval '$c = (new Client())->catalog( true ); $p = $c["products"]; echo cou
 [ "$out" = "2 install request []" ]; check "1 catalog with valid key: 2 products, install + request (got: $out)" $?
 
 # 7a page before install
-page > "$WORK/pageA.html"; grep -q "Installieren und aktivieren" "$WORK/pageA.html"; A=$?
+page > "$WORK/pageA.html"; grep -q 'aria-label="Switch on Demo Plugin"' "$WORK/pageA.html"; A=$?
 
 # 2 install
 out=$(weval '$r = mlab_core_install_product( (new Client())->product( "demo-plugin" ) ); echo is_wp_error( $r ) ? $r->get_error_message() : "ok";')
@@ -146,8 +146,8 @@ wp plugin is-active demo-plugin >/dev/null 2>&1 && active=0
 [ "$out" = "ok" ] && [ "$active" -eq 0 ] && [ -f "$SITE/wp-content/plugins/demo-plugin/demo-plugin.php" ]; check "2 install: demo-plugin installed and active (got: $out)" $?
 
 # 7b page after install
-page > "$WORK/pageB.html"; grep -q "Deaktivieren" "$WORK/pageB.html"; B=$?
-[ "$A" -eq 0 ] && [ "$B" -eq 0 ]; check "7 admin page: 200 with 'Installieren und aktivieren' before and 'Deaktivieren' after install" $?
+page > "$WORK/pageB.html"; grep -q 'aria-label="Switch off Demo Plugin"' "$WORK/pageB.html"; B=$?
+[ "$A" -eq 0 ] && [ "$B" -eq 0 ]; check "7 plugins page: switch turns on before and off after install" $?
 
 # 3 deactivate through the admin-post action
 code=$(post_action mlab_core_deactivate demo-plugin)
@@ -165,18 +165,23 @@ wp eval 'delete_site_transient( "update_plugins" ); wp_update_plugins();' >/dev/
 upd=$(wp plugin list --update=available --field=name 2>/dev/null)
 echo "$upd" | grep -qx "demo-plugin"; check "6 update checker: demo-plugin update available (got: $upd)" $?
 
-# 4 invalid key
-wp option update mlab_core_license_key BAD >/dev/null
-out=$(weval '$c = (new Client())->catalog( true ); echo count( $c["products"] ) . " [" . $c["error"] . "]";')
-case "$out" in "0 [Der Lizenzschlüssel ist ungültig"*) r=0 ;; *) r=1 ;; esac
-check "4 invalid key: empty catalog, server message (got: $out)" $r
+# catalog_summary: "<products> <unlocked products> [<error>]" after a forced reload.
+catalog_summary() {
+	weval '$c = (new Client())->catalog( true ); echo count( $c["products"] ) . " " . count( array_filter( array_column( $c["products"], "unlocked" ) ) ) . " [" . $c["error"] . "]";'
+}
+
+# 4 invalid key: the list stays visible, but nothing is unlocked
+wp option update mlab_license_key BAD >/dev/null
+out=$(catalog_summary)
+case "$out" in "2 0 [Der Lizenzschlüssel ist ungültig"*) r=0 ;; *) r=1 ;; esac
+check "4 invalid key: list kept, nothing unlocked, server message (got: $out)" $r
 
 # 5 server unreachable keeps the last state
-wp option update mlab_core_license_key MLAB-GOOD >/dev/null
+wp option update mlab_license_key MLAB-GOOD >/dev/null
 weval '(new Client())->catalog( true );' >/dev/null
 kill "$MOCK_PID" 2>/dev/null; wait "$MOCK_PID" 2>/dev/null; MOCK_PID=""
-out=$(weval '$c = (new Client())->catalog( true ); echo count( $c["products"] ) . " [" . $c["error"] . "]";')
-case "$out" in "2 [Der MomentumLab-Server ist gerade nicht erreichbar"*) r=0 ;; *) r=1 ;; esac
+out=$(catalog_summary)
+case "$out" in "2 1 [The MomentumLab server cannot be reached right now"*) r=0 ;; *) r=1 ;; esac
 check "5 server down: last state kept, standard message (got: $out)" $r
 
 [ "$FAILS" -eq 0 ] || { echo "$FAILS check(s) failed"; tail -n 20 "$WORK/server.log"; exit 1; }
