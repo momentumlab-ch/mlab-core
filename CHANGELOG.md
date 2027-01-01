@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 — 2027-01-01
+
+- Neue Versionen der MomentumLab-Plugins erscheinen jetzt nach wenigen Minuten in der Update-Liste von WordPress (Lizenz-Bibliothek 1.2.0).
+
 ## 0.5.2 — 2026-11-10
 
 - Korrekte Plugin-Version in den Übersetzungsdateien.
