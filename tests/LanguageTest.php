@@ -38,6 +38,41 @@ final class LanguageTest extends TestCase {
 		$this->assertSame( $dir . 'fr_FR.mo', Language::mofile( $dir . 'fr_CH.mo', 'mlab-license-client' ) );
 	}
 
+	/**
+	 * The "Check for updates" link on the plugins page comes from the bundled update checker.
+	 */
+	public function test_update_checker_follows_the_same_rule(): void {
+		$dir = __DIR__ . '/../lib/plugin-update-checker/languages/plugin-update-checker-';
+		foreach ( array( 'de_CH' => 'de_DE', 'de_CH_informal' => 'de_DE', 'fr_CH' => 'fr_FR', 'it_CH' => 'it_IT' ) as $locale => $expected ) {
+			$this->assertSame( $dir . $expected . '.mo', Language::mofile( $dir . $locale . '.mo', 'plugin-update-checker' ) );
+		}
+	}
+
+	public function test_file_for_the_exact_region_wins(): void {
+		$file = __DIR__ . '/../lib/plugin-update-checker/languages/plugin-update-checker-fr_CA.mo';
+		$this->assertSame( $file, Language::mofile( $file, 'plugin-update-checker' ) );
+	}
+
+	public function test_other_plugins_stay_unchanged_even_with_a_matching_file(): void {
+		$dir = sys_get_temp_dir() . '/mlab-core-language-' . uniqid();
+		mkdir( $dir );
+		touch( $dir . '/other-de_CH.mo' );
+		$result = Language::mofile( $dir . '/other-de_AT.mo', 'other' );
+		unlink( $dir . '/other-de_CH.mo' );
+		rmdir( $dir );
+		$this->assertSame( $dir . '/other-de_AT.mo', $result );
+	}
+
+	public function test_no_text_of_the_template_is_missing(): void {
+		$template = (string) file_get_contents( __DIR__ . '/../languages/mlab-core.pot' );
+		$template = (string) preg_replace( '/"\R"/', '', $template );
+		$found    = preg_match_all( '/^msgid "(.+)"\R/m', $template, $match );
+		$this->assertGreaterThan( 100, $found );
+		$messages = ( require self::DIR . 'de_CH.l10n.php' )['messages'];
+		$known    = array_map( static fn( $key ) => explode( "\0", preg_replace( '/^.*\x04/s', '', $key ) )[0], array_keys( $messages ) );
+		$this->assertSame( array(), array_values( array_diff( array_map( 'stripcslashes', $match[1] ), $known ) ) );
+	}
+
 	public function test_other_plugins_and_missing_files_stay_unchanged(): void {
 		$this->assertSame( '/x/other-de_AT.mo', Language::mofile( '/x/other-de_AT.mo', 'other' ) );
 		$this->assertSame( '/x/mlab-core-de_AT.mo', Language::mofile( '/x/mlab-core-de_AT.mo', 'mlab-core' ) );

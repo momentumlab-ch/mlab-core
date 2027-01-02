@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 — 2027-01-02
+
+- Der Link „Nach Update suchen“ auf der Plugin-Seite von WordPress erscheint jetzt auch in den Schweizer Regionen auf Deutsch, Französisch oder Italienisch.
+
 ## 0.6.1 — 2027-01-02
 
 - Deutsch, Französisch und Italienisch gelten jetzt für jede Region, zum Beispiel „Deutsch (Schweiz, Du)“ oder „Französisch (Schweiz)“. Bisher erschien dort Englisch.

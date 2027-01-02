@@ -16,17 +16,17 @@ defined( 'ABSPATH' ) || exit;
 final class Language {
 
 	/**
-	 * Text domains this applies to: Core and the license box it contains.
+	 * Text domains this applies to: Core, the license box and the update checker it contains.
 	 */
-	private const DOMAINS = array( 'mlab-core', 'mlab-license-client' );
+	private const DOMAINS = array( 'mlab-core', 'mlab-license-client', 'plugin-update-checker' );
 
 	/**
-	 * Language => locale of the file that serves all its regions.
+	 * Language => locales whose file serves all its regions; the first one that exists is used.
 	 */
 	private const FILES = array(
-		'de' => 'de_CH',
-		'fr' => 'fr_FR',
-		'it' => 'it_IT',
+		'de' => array( 'de_CH', 'de_DE' ),
+		'fr' => array( 'fr_FR' ),
+		'it' => array( 'it_IT' ),
 	);
 
 	/**
@@ -43,7 +43,11 @@ final class Language {
 		if ( 1 !== preg_match( '/\A(.*' . preg_quote( $domain, '/' ) . '-)([a-z]{2,3})(?:_\w+)?\.mo\z/s', $mofile, $match ) || ! isset( self::FILES[ $match[2] ] ) ) {
 			return $mofile;
 		}
-		$file = $match[1] . self::FILES[ $match[2] ] . '.mo';
-		return is_readable( $file ) ? $file : $mofile;
+		foreach ( self::FILES[ $match[2] ] as $locale ) {
+			if ( is_readable( $match[1] . $locale . '.mo' ) ) {
+				return $match[1] . $locale . '.mo';
+			}
+		}
+		return $mofile;
 	}
 }
