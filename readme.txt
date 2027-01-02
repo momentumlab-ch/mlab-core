@@ -3,7 +3,7 @@ Contributors: momentumlab
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,11 @@ Der Schlüssel kann auch als Konstante MLAB_CORE_LICENSE_KEY in der wp-config.ph
 * `mlab_core_license_key()` gibt den Lizenzschlüssel zurück, der Filter `mlab_core_manages_plugin` sagt einem Plugin, ob Core seine Updates liefert.
 
 == Changelog ==
+
+= 0.6.1 =
+* Deutsch, Französisch und Italienisch gelten jetzt für jede Region, zum Beispiel „Deutsch (Schweiz, Du)“ oder „Französisch (Schweiz)“. Bisher erschien dort Englisch.
+* Jede andere Sprache zeigt Englisch.
+* Deutsch gibt es nur noch einmal, in Schweizer Schreibweise.
 
 = 0.6.0 =
 * Die Seite „Plugins“ ist neu eine schlanke Liste: jedes Plugin mit Symbol, verständlichem Namen und einem Satz, was es macht, auf Deutsch, Englisch, Französisch und Italienisch.

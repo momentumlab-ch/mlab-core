@@ -28,7 +28,7 @@ Ein neues Plugin erscheint ohne weitere Arbeit auf der Seite «Plugins». Name u
    wp i18n update-po languages/mlab-core.pot languages/
    ```
 
-3. Den neuen Satz in allen vier Dateien übersetzen: `mlab-core-de_CH.po`, `mlab-core-de_DE.po`, `mlab-core-fr_FR.po` und `mlab-core-it_IT.po`.
+3. Den neuen Satz in allen drei Dateien übersetzen: `mlab-core-de_CH.po`, `mlab-core-fr_FR.po` und `mlab-core-it_IT.po`. Englisch ist die Ausgangssprache und braucht keine Datei. Jede Datei gilt für alle Regionen ihrer Sprache (`inc/class-language.php`).
 4. Die Dateien erzeugen, die WordPress lädt:
 
    ```
