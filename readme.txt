@@ -3,7 +3,7 @@ Contributors: momentumlab
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 0.5.3
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,10 @@ Der Schlüssel kann auch als Konstante MLAB_CORE_LICENSE_KEY in der wp-config.ph
 * `mlab_core_license_key()` gibt den Lizenzschlüssel zurück, der Filter `mlab_core_manages_plugin` sagt einem Plugin, ob Core seine Updates liefert.
 
 == Changelog ==
+
+= 0.6.0 =
+* Die Seite „Plugins“ ist neu eine schlanke Liste: jedes Plugin mit Symbol, verständlichem Namen und einem Satz, was es macht, auf Deutsch, Englisch, Französisch und Italienisch.
+* Ist ein Filter leer, sagt die Seite das in einem Satz.
 
 = 0.5.3 =
 * Neue Versionen der MomentumLab-Plugins erscheinen jetzt nach wenigen Minuten in der Update-Liste von WordPress (Lizenz-Bibliothek 1.2.0).

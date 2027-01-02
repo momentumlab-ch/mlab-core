@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MomentumLab Core
  * Description:       Shows the MomentumLab plugins with your license key, installs and activates them with one click, and keeps them up to date. Manages the GitHub read tokens for updates from private repositories.
- * Version:           0.5.3
+ * Version:           0.6.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            MomentumLab
@@ -18,13 +18,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MLAB_CORE_VERSION', '0.5.3' );
+define( 'MLAB_CORE_VERSION', '0.6.0' );
 define( 'MLAB_CORE_FILE', __FILE__ );
 define( 'MLAB_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once MLAB_CORE_DIR . 'lib/mlab-license-client/load.php';
 require_once MLAB_CORE_DIR . 'inc/options.php';
 require_once MLAB_CORE_DIR . 'inc/class-row.php';
+require_once MLAB_CORE_DIR . 'inc/class-product-info.php';
 require_once MLAB_CORE_DIR . 'inc/class-client.php';
 require_once MLAB_CORE_DIR . 'inc/class-tokens.php';
 require_once MLAB_CORE_DIR . 'inc/github-tokens.php';

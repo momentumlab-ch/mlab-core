@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MomentumLab Core 0.5.3\n"
+"Project-Id-Version: MomentumLab Core 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mlab-core\n"
-"POT-Creation-Date: 2026-11-10 10:23+0000\n"
-"PO-Revision-Date: 2026-11-10 10:25+0000\n"
 "Last-Translator: MomentumLab\n"
 "Language-Team: MomentumLab\n"
-"Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-10 10:23+0000\n"
+"PO-Revision-Date: 2026-11-10 10:25+0000\n"
+"Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: mlab-core\n"
 
@@ -70,12 +70,12 @@ msgid "Fine"
 msgstr "In Ordnung"
 
 #: inc/admin/health.php:21
-#: inc/admin/overview.php:188
+#: inc/admin/overview.php:206
 msgid "Warning"
 msgstr "Warnung"
 
 #: inc/admin/health.php:22
-#: inc/admin/overview.php:187
+#: inc/admin/overview.php:205
 msgid "Problem"
 msgstr "Problem"
 
@@ -160,8 +160,8 @@ msgid "Overview"
 msgstr "Übersicht"
 
 #: inc/admin/menu.php:35
-#: inc/admin/overview.php:113
-#: inc/admin/plugins.php:186
+#: inc/admin/overview.php:131
+#: inc/admin/plugins.php:214
 msgid "Plugins"
 msgstr "Plugins"
 
@@ -179,8 +179,8 @@ msgid "No license yet – free plugins work without one"
 msgstr "Noch keine Lizenz – kostenlose Plugins funktionieren ohne"
 
 #: inc/admin/overview.php:41
-#: inc/admin/plugins.php:69
-#: inc/admin/plugins.php:87
+#: inc/admin/plugins.php:71
+#: inc/admin/plugins.php:89
 msgid "Active"
 msgstr "Aktiv"
 
@@ -220,27 +220,26 @@ msgstr "Website-Gesundheit"
 msgid "The first check runs tomorrow morning."
 msgstr "Die erste Prüfung läuft morgen früh."
 
-#. translators: %d: number of checks that need a look
-#: inc/admin/overview.php:90
+#. translators: %d: number of checks with a warning
+#: inc/admin/overview.php:111
 #, php-format
 msgid "%d warning"
 msgid_plural "%d warnings"
 msgstr[0] "%d Warnung"
 msgstr[1] "%d Warnungen"
 
-#. translators: %d: number of checks that need a look
-#: inc/admin/overview.php:90
+#: inc/admin/overview.php:103
 msgid "All good"
 msgstr "Alles gut"
 
 #. translators: 1: number of fine checks, 2: number of all checks
-#: inc/admin/overview.php:92
+#: inc/admin/overview.php:91
 #, php-format
 msgid "%1$d of %2$d fine"
 msgstr "%1$d von %2$d in Ordnung"
 
 #. translators: %d: number of updates
-#: inc/admin/overview.php:106
+#: inc/admin/overview.php:124
 #, php-format
 msgid "%d update"
 msgid_plural "%d updates"
@@ -248,161 +247,151 @@ msgstr[0] "%d Update"
 msgstr[1] "%d Updates"
 
 #. translators: %d: number of updates
-#: inc/admin/overview.php:106
+#: inc/admin/overview.php:124
 msgid "Up to date"
 msgstr "Aktuell"
 
 #. translators: %d: number of active plugins
-#: inc/admin/overview.php:108
+#: inc/admin/overview.php:126
 #, php-format
 msgid "%d active"
 msgstr "%d aktiv"
 
 #. translators: %d: number of unlocked plugins that are not installed
-#: inc/admin/overview.php:111
+#: inc/admin/overview.php:129
 #, php-format
 msgid "%d more unlocked"
 msgstr "%d weitere freigeschaltet"
 
-#: inc/admin/overview.php:158
+#: inc/admin/overview.php:176
 msgid "License problem"
 msgstr "Lizenzproblem"
 
-#: inc/admin/overview.php:158
+#: inc/admin/overview.php:176
 msgid "Open settings"
 msgstr "Einstellungen öffnen"
 
-#: inc/admin/overview.php:161
+#: inc/admin/overview.php:179
 msgid "View"
 msgstr "Ansehen"
 
 #. translators: %s: plugin name
-#: inc/admin/overview.php:166
+#: inc/admin/overview.php:184
 #, php-format
 msgid "Update %s"
 msgstr "%s aktualisieren"
 
 #. translators: 1: new version, 2: installed version
-#: inc/admin/overview.php:168
+#: inc/admin/overview.php:186
 #, php-format
 msgid "Version %1$s is ready. You have %2$s."
 msgstr "Version %1$s ist bereit. Du hast %2$s."
 
-#: inc/admin/overview.php:169
+#: inc/admin/overview.php:187
 msgid "Update"
 msgstr "Aktualisieren"
 
 #. translators: %s: plugin name
-#: inc/admin/overview.php:174
+#: inc/admin/overview.php:192
 #, php-format
 msgid "%s is ready to install"
 msgstr "%s ist bereit zur Installation"
 
-#: inc/admin/overview.php:175
+#: inc/admin/overview.php:193
 msgid "Your license includes it. Switch it on to install it."
 msgstr "Deine Lizenz enthält es. Schalte es ein, um es zu installieren."
 
-#: inc/admin/overview.php:175
+#: inc/admin/overview.php:193
 msgid "Install"
 msgstr "Installieren"
 
-#: inc/admin/overview.php:189
+#: inc/admin/overview.php:207
 msgid "Notice"
 msgstr "Hinweis"
 
-#: inc/admin/overview.php:191
+#: inc/admin/overview.php:209
 msgid "To do"
 msgstr "Zu tun"
 
-#: inc/admin/overview.php:193
+#: inc/admin/overview.php:211
 msgid "Nothing to do. Everything is up to date."
 msgstr "Nichts zu tun. Alles ist aktuell."
 
-#: inc/admin/overview.php:216
+#: inc/admin/overview.php:234
 msgid "Everything important about your website at a glance."
 msgstr "Alles Wichtige zu deiner Website auf einen Blick."
 
-#: inc/admin/overview.php:223
+#: inc/admin/overview.php:241
 msgid "How MomentumLab works"
 msgstr "So funktioniert MomentumLab"
 
-#: inc/admin/overview.php:223
+#: inc/admin/overview.php:241
 msgid "One license key covers all MomentumLab plugins on this website. Updates arrive through WordPress as usual. If the license expires, the plugins keep running – only updates and Pro features pause until you renew."
 msgstr "Ein Lizenzschlüssel gilt für alle MomentumLab-Plugins auf dieser Website. Updates kommen wie gewohnt über WordPress. Läuft die Lizenz ab, laufen die Plugins weiter – nur Updates und Pro-Funktionen pausieren, bis du verlängerst."
 
-#: inc/admin/plugins.php:68
+#: inc/admin/plugins.php:70
 msgid "All"
 msgstr "Alle"
 
-#: inc/admin/plugins.php:70
+#: inc/admin/plugins.php:72
 msgid "Available"
 msgstr "Verfügbar"
 
-#: inc/admin/plugins.php:72
+#: inc/admin/plugins.php:74
 msgid "Filter plugins"
 msgstr "Plugins filtern"
 
-#: inc/admin/plugins.php:90
+#: inc/admin/plugins.php:92
 msgid "Installed, switched off"
 msgstr "Installiert, ausgeschaltet"
 
-#: inc/admin/plugins.php:92
+#: inc/admin/plugins.php:94
 msgid "Not included in your license"
 msgstr "Nicht in deiner Lizenz enthalten"
 
-#: inc/admin/plugins.php:92
+#: inc/admin/plugins.php:94
 msgid "Not installed yet"
 msgstr "Noch nicht installiert"
 
 #. translators: %s: plugin name
-#: inc/admin/plugins.php:109
+#: inc/admin/plugins.php:111
 #, php-format
 msgid "Switch off %s"
 msgstr "%s ausschalten"
 
 #. translators: %s: plugin name
-#: inc/admin/plugins.php:109
+#: inc/admin/plugins.php:111
 #, php-format
 msgid "Switch on %s"
 msgstr "%s einschalten"
 
 #. translators: %s: version number
-#: inc/admin/plugins.php:127
+#: inc/admin/plugins.php:129
 #, php-format
 msgid "Update to %s ready"
 msgstr "Update auf %s bereit"
 
-#: inc/admin/plugins.php:128
+#: inc/admin/plugins.php:130
 msgid "Update now"
 msgstr "Jetzt aktualisieren"
 
-#: inc/admin/plugins.php:131
+#: inc/admin/plugins.php:133
 msgid "No more updates: this unlock has expired. The plugin keeps running."
 msgstr "Keine Updates mehr: Diese Freischaltung ist abgelaufen. Das Plugin läuft weiter."
 
-#: inc/admin/plugins.php:131
+#: inc/admin/plugins.php:133
 msgid "Renew"
 msgstr "Verlängern"
 
-#: inc/admin/plugins.php:145
-msgid "On request"
-msgstr "Auf Anfrage"
-
-#. translators: 1: version number, 2: status such as "Active"
-#: inc/admin/plugins.php:157
-#, php-format
-msgid "Version %1$s · %2$s"
-msgstr "Version %1$s · %2$s"
-
-#: inc/admin/plugins.php:164
+#: inc/admin/plugins.php:147
 msgid "Ask MomentumLab"
 msgstr "MomentumLab fragen"
 
-#: inc/admin/plugins.php:174
+#: inc/admin/plugins.php:202
 msgid "Reload list"
 msgstr "Liste neu laden"
 
-#: inc/admin/plugins.php:186
+#: inc/admin/plugins.php:214
 msgid "Switch on installs and activates. Switching off only deactivates; nothing is deleted."
 msgstr "Einschalten installiert und aktiviert. Ausschalten deaktiviert nur; nichts wird gelöscht."
 
@@ -704,7 +693,87 @@ msgid "Updates are not active: please enter a GitHub access token under Momentum
 msgstr "Updates sind nicht aktiv: Bitte trage unter MomentumLab › Einstellungen ein GitHub-Zugangstoken ein."
 
 #. translators: %d: number of checks with a problem
+#: inc/admin/overview.php:108
+#, php-format
 msgid "%d problem"
 msgid_plural "%d problems"
 msgstr[0] "%d Problem"
 msgstr[1] "%d Probleme"
+
+#. translators: %s: version number
+#: inc/admin/plugins.php:167
+#, php-format
+msgid "Version %s"
+msgstr "Version %s"
+
+#: inc/admin/plugins.php:190
+msgid "No plugins to show. Press \"Reload list\" to try again."
+msgstr "Keine Plugins zum Anzeigen. Drück auf „Liste neu laden“, um es nochmals zu versuchen."
+
+#: inc/admin/plugins.php:191
+msgid "No plugin is switched on yet."
+msgstr "Noch kein Plugin ist eingeschaltet."
+
+#: inc/admin/plugins.php:192
+msgid "All plugins are already installed."
+msgstr "Alle Plugins sind bereits installiert."
+
+#: inc/class-product-info.php:60
+msgid "Ready-made content blocks for building pages."
+msgstr "Fertige Inhaltsblöcke, um Seiten zusammenzustellen."
+
+#: inc/class-product-info.php:61
+msgid "Create events and show them on your website, also from your phone."
+msgstr "Events erfassen und auf der Website zeigen, auch vom Handy aus."
+
+#: inc/class-product-info.php:62
+msgid "Manage frequently asked questions and show them as an accordion on your website."
+msgstr "Häufige Fragen verwalten und auf der Website zum Aufklappen anzeigen."
+
+#: inc/class-product-info.php:63
+msgid "Build contact and inquiry forms, with spam protection and an inbox for all inquiries."
+msgstr "Kontakt- und Anfrageformulare erstellen, mit Spam-Schutz und Übersicht aller Anfragen."
+
+#: inc/class-product-info.php:64
+msgid "See how your website performs on Google and where your inquiries come from."
+msgstr "Zeigt, wie deine Website bei Google abschneidet und woher Anfragen kommen."
+
+#: inc/class-product-info.php:65
+msgid "Publish job openings, also visible in Google's job search."
+msgstr "Offene Stellen veröffentlichen, auch für die Google-Jobsuche."
+
+#: inc/class-product-info.php:66
+msgid "Sort your media library into folders and find images faster."
+msgstr "Mediathek in Ordner sortieren und Bilder schneller finden."
+
+#: inc/class-product-info.php:67
+msgid "Warns you about known security holes in WordPress, plugins and themes."
+msgstr "Warnt vor bekannten Sicherheitslücken in WordPress, Plugins und Themes."
+
+#: inc/class-product-info.php:68
+msgid "Offer your website in several languages, with a language switcher."
+msgstr "Website in mehreren Sprachen anbieten, mit Sprachumschalter."
+
+#: inc/class-product-info.php:69
+msgid "Show news as cards and put a highlight on your home page."
+msgstr "News als Karten zeigen und ein Highlight auf die Startseite setzen."
+
+#: inc/class-product-info.php:70
+msgid "Protects the login against attacks and closes common security gaps."
+msgstr "Schützt die Anmeldung vor Angriffen und schließt häufige Sicherheitslücken."
+
+#: inc/class-product-info.php:71
+msgid "Helps search engines and AI assistants find and understand your pages."
+msgstr "Hilft Suchmaschinen und KI-Assistenten, deine Seiten zu finden und zu verstehen."
+
+#: inc/class-product-info.php:72
+msgid "Share videos, images and PDFs with clients through a protected link."
+msgstr "Videos, Bilder und PDFs über einen geschützten Link mit Kunden teilen."
+
+#: inc/class-product-info.php:73
+msgid "Sends website emails through your own email provider and keeps a delivery log."
+msgstr "Verschickt E-Mails der Website über deinen eigenen E-Mail-Anbieter und führt ein Versandprotokoll."
+
+#: inc/class-product-info.php:74
+msgid "Upload photos from your phone and show them as a gallery on your website."
+msgstr "Fotos vom Handy hochladen und als Galerie auf der Website zeigen."
