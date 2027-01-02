@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MomentumLab Core 0.6.0\n"
+"Project-Id-Version: MomentumLab Core 0.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mlab-core\n"
 "Last-Translator: MomentumLab\n"
 "Language-Team: MomentumLab\n"
@@ -718,62 +718,62 @@ msgstr "Noch kein Plugin ist eingeschaltet."
 msgid "All plugins are already installed."
 msgstr "Alle Plugins sind bereits installiert."
 
-#: inc/class-product-info.php:60
+#: inc/class-product-info.php:62
 msgid "Ready-made content blocks for building pages."
 msgstr "Fertige Inhaltsblöcke, um Seiten zusammenzustellen."
 
-#: inc/class-product-info.php:61
+#: inc/class-product-info.php:63
 msgid "Create events and show them on your website, also from your phone."
 msgstr "Events erfassen und auf der Website zeigen, auch vom Handy aus."
 
-#: inc/class-product-info.php:62
+#: inc/class-product-info.php:64
 msgid "Manage frequently asked questions and show them as an accordion on your website."
 msgstr "Häufige Fragen verwalten und auf der Website zum Aufklappen anzeigen."
 
-#: inc/class-product-info.php:63
+#: inc/class-product-info.php:65
 msgid "Build contact and inquiry forms, with spam protection and an inbox for all inquiries."
 msgstr "Kontakt- und Anfrageformulare erstellen, mit Spam-Schutz und Übersicht aller Anfragen."
 
-#: inc/class-product-info.php:64
+#: inc/class-product-info.php:66
 msgid "See how your website performs on Google and where your inquiries come from."
 msgstr "Zeigt, wie deine Website bei Google abschneidet und woher Anfragen kommen."
 
-#: inc/class-product-info.php:65
+#: inc/class-product-info.php:67
 msgid "Publish job openings, also visible in Google's job search."
 msgstr "Offene Stellen veröffentlichen, auch für die Google-Jobsuche."
 
-#: inc/class-product-info.php:66
+#: inc/class-product-info.php:68
 msgid "Sort your media library into folders and find images faster."
 msgstr "Mediathek in Ordner sortieren und Bilder schneller finden."
 
-#: inc/class-product-info.php:67
+#: inc/class-product-info.php:69
 msgid "Warns you about known security holes in WordPress, plugins and themes."
 msgstr "Warnt vor bekannten Sicherheitslücken in WordPress, Plugins und Themes."
 
-#: inc/class-product-info.php:68
+#: inc/class-product-info.php:70
 msgid "Offer your website in several languages, with a language switcher."
 msgstr "Website in mehreren Sprachen anbieten, mit Sprachumschalter."
 
-#: inc/class-product-info.php:69
+#: inc/class-product-info.php:71
 msgid "Show news as cards and put a highlight on your home page."
 msgstr "News als Karten zeigen und ein Highlight auf die Startseite setzen."
 
-#: inc/class-product-info.php:70
+#: inc/class-product-info.php:72
 msgid "Protects the login against attacks and closes common security gaps."
 msgstr "Schützt die Anmeldung vor Angriffen und schliesst häufige Sicherheitslücken."
 
-#: inc/class-product-info.php:71
+#: inc/class-product-info.php:73
 msgid "Helps search engines and AI assistants find and understand your pages."
 msgstr "Hilft Suchmaschinen und KI-Assistenten, deine Seiten zu finden und zu verstehen."
 
-#: inc/class-product-info.php:72
+#: inc/class-product-info.php:74
 msgid "Share videos, images and PDFs with clients through a protected link."
 msgstr "Videos, Bilder und PDFs über einen geschützten Link mit Kunden teilen."
 
-#: inc/class-product-info.php:73
+#: inc/class-product-info.php:75
 msgid "Sends website emails through your own email provider and keeps a delivery log."
 msgstr "Verschickt E-Mails der Website über deinen eigenen E-Mail-Anbieter und führt ein Versandprotokoll."
 
-#: inc/class-product-info.php:74
+#: inc/class-product-info.php:76
 msgid "Upload photos from your phone and show them as a gallery on your website."
 msgstr "Fotos vom Handy hochladen und als Galerie auf der Website zeigen."

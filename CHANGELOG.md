@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1 — 2027-01-02
+
+- Deutsch, Französisch und Italienisch gelten jetzt für jede Region, zum Beispiel „Deutsch (Schweiz, Du)“ oder „Französisch (Schweiz)“. Bisher erschien dort Englisch.
+- Jede andere Sprache zeigt Englisch.
+- Deutsch gibt es nur noch einmal, in Schweizer Schreibweise.
+
 ## 0.6.0 — 2027-01-02
 
 - Die Seite „Plugins“ ist neu eine schlanke Liste: jedes Plugin mit Symbol, verständlichem Namen und einem Satz, was es macht, auf Deutsch, Englisch, Französisch und Italienisch.
