@@ -13,3 +13,29 @@ Ersetze `<slug>` durch den Plugin-Slug, zum Beispiel `mlab-seo`.
 Ist der Core aktiv und kennt das Plugin, richtet das Plugin keinen eigenen GitHub-Updater ein und zeigt keinen Token-Hinweis. Ohne Core läuft alles wie bisher.
 
 Danach ein neues Release des Plugins erstellen.
+
+## Neues Plugin: Name, Beschreibung und Übersetzung
+
+Ein neues Plugin erscheint ohne weitere Arbeit auf der Seite «Plugins». Name und Kurzbeschreibung kommen dann vom Lizenzserver, der sie ab Version 0.13.0 aus der `readme.txt` des neuesten Releases liest. Diese Texte gibt es nur in einer Sprache.
+
+**Für alle Sprachen braucht jedes neue Plugin einen Eintrag im Core samt `.po`-Übersetzung:**
+
+1. In `inc/class-product-info.php` unter `known()` eine Zeile ergänzen: Slug, Name ohne «MomentumLab», ein Satz auf Englisch in `__()`, [Dashicon](https://developer.wordpress.org/resource/dashicons/) ohne Präfix.
+2. Übersetzungsvorlage und Sprachdateien nachführen:
+
+   ```
+   wp i18n make-pot . languages/mlab-core.pot --exclude=lib,tests,vendor
+   wp i18n update-po languages/mlab-core.pot languages/
+   ```
+
+3. Den neuen Satz in allen vier Dateien übersetzen: `mlab-core-de_CH.po`, `mlab-core-de_DE.po`, `mlab-core-fr_FR.po` und `mlab-core-it_IT.po`.
+4. Die Dateien erzeugen, die WordPress lädt:
+
+   ```
+   wp i18n make-mo languages
+   wp i18n make-php languages
+   ```
+
+5. Version erhöhen und Core veröffentlichen.
+
+Für Plugins mit Eintrag gelten immer die Texte im Core, auch wenn im Lizenzserver etwas anderes steht.

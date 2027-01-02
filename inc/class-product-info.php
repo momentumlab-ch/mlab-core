@@ -53,6 +53,8 @@ final class Product_Info {
 	/**
 	 * Known plugins: slug => [name without brand, description, dashicon].
 	 *
+	 * A new plugin needs a line here and its translations in languages/*.po, see docs/managed-plugins.md.
+	 *
 	 * @return array<string,array{0:string,1:string,2:string}>
 	 */
 	private static function known(): array {
