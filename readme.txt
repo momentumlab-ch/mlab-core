@@ -3,7 +3,7 @@ Contributors: momentumlab
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 0.6.1
+Stable tag: 0.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,9 @@ Der Schlüssel kann auch als Konstante MLAB_CORE_LICENSE_KEY in der wp-config.ph
 * `mlab_core_license_key()` gibt den Lizenzschlüssel zurück, der Filter `mlab_core_manages_plugin` sagt einem Plugin, ob Core seine Updates liefert.
 
 == Changelog ==
+
+= 0.6.2 =
+* Der Link „Nach Update suchen“ auf der Plugin-Seite von WordPress erscheint jetzt auch in den Schweizer Regionen auf Deutsch, Französisch oder Italienisch.
 
 = 0.6.1 =
 * Deutsch, Französisch und Italienisch gelten jetzt für jede Region, zum Beispiel „Deutsch (Schweiz, Du)“ oder „Französisch (Schweiz)“. Bisher erschien dort Englisch.

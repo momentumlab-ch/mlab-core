@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MomentumLab Core 0.6.1\n"
+"Project-Id-Version: MomentumLab Core 0.6.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mlab-core\n"
 "Last-Translator: MomentumLab\n"
 "Language-Team: MomentumLab\n"
