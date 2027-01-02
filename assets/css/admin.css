@@ -99,7 +99,6 @@
 }
 
 .mlab-core .mlab-cards,
-.mlab-core .mlab-grid,
 .mlab-core .mlab-layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -108,7 +107,6 @@
 }
 
 .mlab-core .mlab-cards .mlab-card,
-.mlab-core .mlab-grid .mlab-card,
 .mlab-core .mlab-layout .mlab-card {
 	margin-bottom: 0;
 }
@@ -420,16 +418,86 @@
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-.mlab-core .mlab-plugin__head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-	margin-bottom: 4px;
+.mlab-core .mlab-plugins {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-.mlab-core .mlab-plugin__head form {
+/* One row: icon, text and control; the meta line sits under the text on phones */
+.mlab-core .mlab-plugin {
+	display: grid;
+	grid-template-columns: 24px minmax(0, 1fr) auto;
+	gap: 4px 12px;
+	align-items: center;
+	margin: 0 16px;
+	padding: 14px 0;
+	border-top: 1px solid #e8e8ed;
+}
+
+.mlab-core .mlab-plugin:first-child {
+	border-top: 0;
+}
+
+.mlab-core .mlab-plugin__icon {
+	align-self: start;
+	width: 24px;
+	height: 24px;
+	font-size: 22px;
+	line-height: 24px;
+	color: #8e8e93;
+}
+
+.mlab-core .mlab-plugin.is-active .mlab-plugin__icon {
+	color: var(--mlab-blue);
+}
+
+.mlab-core .mlab-plugin__text h2 {
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.mlab-core .mlab-plugin__text p {
 	margin: 0;
+	color: var(--mlab-muted);
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.mlab-core .mlab-plugin__meta {
+	grid-column: 2 / -1;
+	grid-row: 2;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 12px;
+	color: var(--mlab-muted);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.mlab-core .mlab-plugin__control form {
+	display: flex;
+	margin: 0;
+}
+
+.mlab-core .mlab-plugin .mlab-strip {
+	grid-column: 2 / -1;
+	margin: 6px 0 0;
+	padding: 8px 14px 0;
+}
+
+/* Contact button instead of a switch: too wide to sit beside the text on phones */
+.mlab-core .mlab-plugin.is-request .mlab-plugin__text,
+.mlab-core .mlab-plugin.is-request .mlab-plugin__control {
+	grid-column: 2 / -1;
+}
+
+.mlab-core .mlab-plugin.is-request .mlab-plugin__control {
+	grid-row: 3;
+	margin-top: 6px;
 }
 
 .mlab-core .mlab-strip {
@@ -466,7 +534,7 @@
 .mlab-core .mlab-switch {
 	position: relative;
 	flex: none;
-	width: 56px;
+	width: 44px;
 	height: 44px;
 	padding: 0;
 	border: 0;
@@ -479,9 +547,9 @@
 	position: absolute;
 	top: 50%;
 	left: 50%;
-	width: 51px;
-	height: 31px;
-	margin: -15.5px 0 0 -25.5px;
+	width: 40px;
+	height: 24px;
+	margin: -12px 0 0 -20px;
 	border-radius: 999px;
 	background: #8e8e93;
 	transition: background 0.2s;
@@ -492,9 +560,9 @@
 	position: absolute;
 	top: 50%;
 	left: 50%;
-	width: 27px;
-	height: 27px;
-	margin: -13.5px 0 0 -23.5px;
+	width: 20px;
+	height: 20px;
+	margin: -10px 0 0 -18px;
 	border-radius: 50%;
 	background: #fff;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -506,7 +574,7 @@
 }
 
 .mlab-core .mlab-switch[aria-checked="true"]::after {
-	transform: translateX(20px);
+	transform: translateX(16px);
 }
 
 .mlab-core .mlab-switch:disabled {
@@ -560,8 +628,46 @@
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.mlab-core .mlab-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.mlab-core.mlab-core--list {
+		max-width: 1100px;
+	}
+
+	.mlab-core .mlab-plugin {
+		grid-template-columns: 24px minmax(0, 1fr) auto auto;
+		column-gap: 16px;
+		margin: 0 20px;
+		padding: 10px 0;
+	}
+
+	.mlab-core .mlab-plugin__icon {
+		align-self: center;
+	}
+
+	.mlab-core .mlab-plugin__meta {
+		grid-column: 3;
+		grid-row: 1;
+		flex-direction: column;
+		align-items: flex-end;
+	}
+
+	.mlab-core .mlab-plugin .mlab-strip {
+		padding: 0 14px;
+	}
+
+	.mlab-core .mlab-plugin.is-request .mlab-plugin__text {
+		grid-column: 2;
+	}
+
+	.mlab-core .mlab-plugin.is-request .mlab-plugin__control {
+		grid-column: 4;
+		grid-row: 1;
+		margin-top: 0;
+	}
+
+	.mlab-core .mlab-plugin__control .button {
+		min-height: 36px;
+		padding: 0 16px;
+		font-size: 13px;
 	}
 }
 

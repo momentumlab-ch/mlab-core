@@ -42,9 +42,10 @@ function mlab_core_form_open( string $action, string $slug = '' ): void {
  * @param string        $title    Page title.
  * @param string        $subtitle One plain sentence under the title.
  * @param callable|null $actions  Prints buttons at the right of the title.
+ * @param string        $modifier Extra CSS class of the page frame.
  */
-function mlab_core_page_open( string $title, string $subtitle, ?callable $actions = null ): void {
-	echo '<div class="wrap"><div class="mlab-core"><header class="mlab-head"><div>';
+function mlab_core_page_open( string $title, string $subtitle, ?callable $actions = null, string $modifier = '' ): void {
+	echo '<div class="wrap"><div class="' . esc_attr( trim( 'mlab-core ' . $modifier ) ) . '"><header class="mlab-head"><div>';
 	echo '<h1>' . esc_html( $title ) . '</h1><p class="mlab-sub">' . esc_html( $subtitle ) . '</p></div>';
 	if ( null !== $actions ) {
 		echo '<div class="mlab-head__actions">';

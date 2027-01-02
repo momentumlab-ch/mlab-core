@@ -1,11 +1,12 @@
 <?php
 /**
- * Plugins page: one card per MomentumLab plugin with a switch that installs, activates or deactivates it.
+ * Plugins page: one row per MomentumLab plugin with a switch that installs, activates or deactivates it.
  *
  * @package mlab-core
  */
 
 use MomentumLab\Core\Client;
+use MomentumLab\Core\Product_Info;
 use MomentumLab\Core\Row;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,6 +27,7 @@ function mlab_core_plugin_rows( array $catalog ): array {
 		$have      = $installed ? (string) ( $installed_plugins[ $file ]['Version'] ?? '' ) : '';
 		$rows[]    = array(
 			'product'   => $product,
+			'info'      => Product_Info::of( $product ),
 			'installed' => $installed,
 			'active'    => $active,
 			'state'     => Row::state( $product, $installed, $active ),
@@ -104,7 +106,7 @@ function mlab_core_render_switch( array $row ): void {
 		'deactivate' => array( 'mlab_core_deactivate', 'activate_plugins' ),
 	);
 	list( $action, $cap ) = $actions[ $row['state'] ];
-	$name                 = (string) $row['product']['name'];
+	$name                 = $row['info']['name'];
 	/* translators: %s: plugin name */
 	$label = 'deactivate' === $row['state'] ? sprintf( __( 'Switch off %s', 'mlab-core' ), $name ) : sprintf( __( 'Switch on %s', 'mlab-core' ), $name );
 	mlab_core_form_open( $action, (string) $row['product']['slug'] );
@@ -117,7 +119,7 @@ function mlab_core_render_switch( array $row ): void {
 }
 
 /**
- * Prints the strips under the description: update ready, or no more updates.
+ * Prints the strips under the row: update ready, or no more updates.
  *
  * @param array $row Row from mlab_core_plugin_rows().
  */
@@ -133,7 +135,7 @@ function mlab_core_render_strips( array $row ): void {
 }
 
 /**
- * Prints the switch, or the "On request" badge with its button.
+ * Prints the switch, or the contact button for a plugin the license does not include.
  *
  * @param array $row Row from mlab_core_plugin_rows().
  */
@@ -142,29 +144,54 @@ function mlab_core_render_plugin_control( array $row ): void {
 		mlab_core_render_switch( $row );
 		return;
 	}
-	mlab_core_badge( 'neutral', __( 'On request', 'mlab-core' ) );
+	echo '<a class="button" href="' . esc_url( (string) mlab_core_option( 'contact_url' ) ) . '">' . esc_html__( 'Ask MomentumLab', 'mlab-core' ) . '<span class="screen-reader-text">: ' . esc_html( $row['info']['name'] ) . '</span></a>';
 }
 
 /**
- * Prints one plugin card.
+ * Prints one plugin as a row of the list.
  *
  * @param array $row Row from mlab_core_plugin_rows().
  */
-function mlab_core_render_plugin_card( array $row ): void {
-	$product = $row['product'];
-	$version = '' !== $row['have'] ? $row['have'] : (string) ( $product['version'] ?? '' );
-	$status  = mlab_core_plugin_status_text( $row );
-	/* translators: 1: version number, 2: status such as "Active" */
-	$meta = '' === $version ? $status : sprintf( __( 'Version %1$s · %2$s', 'mlab-core' ), $version, $status );
-	echo '<article class="mlab-card mlab-plugin"><div class="mlab-plugin__head"><h2>' . esc_html( (string) $product['name'] ) . '</h2>';
-	mlab_core_render_plugin_control( $row );
-	echo '</div><p class="mlab-muted">' . esc_html( $meta ) . '</p>';
-	echo '<p>' . esc_html( (string) ( $product['description'] ?? '' ) ) . '</p>';
-	mlab_core_render_strips( $row );
-	if ( 'request' === $row['state'] ) {
-		echo '<p><a class="button" href="' . esc_url( (string) mlab_core_option( 'contact_url' ) ) . '">' . esc_html__( 'Ask MomentumLab', 'mlab-core' ) . '</a></p>';
+function mlab_core_render_plugin( array $row ): void {
+	$info    = $row['info'];
+	$version = '' !== $row['have'] ? $row['have'] : (string) ( $row['product']['version'] ?? '' );
+	$class   = 'mlab-plugin' . ( $row['active'] ? ' is-active' : '' ) . ( 'request' === $row['state'] ? ' is-request' : '' );
+	echo '<li class="' . esc_attr( $class ) . '"><span class="mlab-plugin__icon dashicons dashicons-' . esc_attr( $info['icon'] ) . '" aria-hidden="true"></span>';
+	echo '<div class="mlab-plugin__text"><h2>' . esc_html( $info['short'] ) . '</h2>';
+	if ( '' !== $info['description'] ) {
+		echo '<p>' . esc_html( $info['description'] ) . '</p>';
 	}
-	echo '</article>';
+	echo '</div><div class="mlab-plugin__meta"><span>' . esc_html( mlab_core_plugin_status_text( $row ) ) . '</span>';
+	if ( '' !== $version ) {
+		/* translators: %s: version number */
+		echo '<span>' . esc_html( sprintf( __( 'Version %s', 'mlab-core' ), $version ) ) . '</span>';
+	}
+	echo '</div><div class="mlab-plugin__control">';
+	mlab_core_render_plugin_control( $row );
+	echo '</div>';
+	mlab_core_render_strips( $row );
+	echo '</li>';
+}
+
+/**
+ * Prints the list, or one sentence when the filter leaves nothing.
+ *
+ * @param array[] $rows   Rows that match the filter.
+ * @param string  $filter all, active or available.
+ */
+function mlab_core_render_plugin_list( array $rows, string $filter ): void {
+	if ( $rows ) {
+		echo '<ul class="mlab-plugins">';
+		array_walk( $rows, static fn( array $row ) => mlab_core_render_plugin( $row ) );
+		echo '</ul>';
+		return;
+	}
+	$texts = array(
+		'all'       => __( 'No plugins to show. Press "Reload list" to try again.', 'mlab-core' ),
+		'active'    => __( 'No plugin is switched on yet.', 'mlab-core' ),
+		'available' => __( 'All plugins are already installed.', 'mlab-core' ),
+	);
+	echo '<div class="mlab-card"><p class="mlab-empty">' . esc_html( $texts[ $filter ] ) . '</p></div>';
 }
 
 /**
@@ -184,17 +211,12 @@ function mlab_core_render_plugins(): void {
 	}
 	$catalog = ( new Client() )->catalog();
 	$filter  = mlab_core_plugins_filter();
-	mlab_core_page_open( __( 'Plugins', 'mlab-core' ), __( 'Switch on installs and activates. Switching off only deactivates; nothing is deleted.', 'mlab-core' ), 'mlab_core_render_reload_button' );
+	mlab_core_page_open( __( 'Plugins', 'mlab-core' ), __( 'Switch on installs and activates. Switching off only deactivates; nothing is deleted.', 'mlab-core' ), 'mlab_core_render_reload_button', 'mlab-core--list' );
 	if ( '' !== $catalog['error'] ) {
 		echo '<div class="notice notice-warning inline"><p>' . esc_html( $catalog['error'] ) . '</p></div>';
 	}
 	mlab_core_render_filters( $filter );
-	echo '<div class="mlab-grid">';
-	foreach ( mlab_core_plugin_rows( $catalog ) as $row ) {
-		if ( mlab_core_plugin_matches( $row, $filter ) ) {
-			mlab_core_render_plugin_card( $row );
-		}
-	}
-	echo '</div>';
+	$rows = array_filter( mlab_core_plugin_rows( $catalog ), static fn( array $row ): bool => mlab_core_plugin_matches( $row, $filter ) );
+	mlab_core_render_plugin_list( $rows, $filter );
 	mlab_core_page_close();
 }

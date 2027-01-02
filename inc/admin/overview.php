@@ -181,7 +181,7 @@ function mlab_core_todo_items( array $catalog, array $rows ): array {
 	foreach ( $rows as $row ) {
 		if ( $row['update'] ) {
 			/* translators: %s: plugin name */
-			$title = sprintf( __( 'Update %s', 'mlab-core' ), (string) $row['product']['name'] );
+			$title = sprintf( __( 'Update %s', 'mlab-core' ), $row['info']['name'] );
 			/* translators: 1: new version, 2: installed version */
 			$hint    = sprintf( __( 'Version %1$s is ready. You have %2$s.', 'mlab-core' ), (string) $row['product']['version'], (string) $row['have'] );
 			$items[] = mlab_core_todo_item( 'info', $title, $hint, admin_url( 'update-core.php' ), 'update_plugins', __( 'Update', 'mlab-core' ) );
@@ -189,7 +189,7 @@ function mlab_core_todo_items( array $catalog, array $rows ): array {
 	}
 	foreach ( mlab_core_ready_to_install( $rows ) as $row ) {
 		/* translators: %s: plugin name */
-		$title   = sprintf( __( '%s is ready to install', 'mlab-core' ), (string) $row['product']['name'] );
+		$title   = sprintf( __( '%s is ready to install', 'mlab-core' ), $row['info']['name'] );
 		$items[] = mlab_core_todo_item( 'info', $title, __( 'Your license includes it. Switch it on to install it.', 'mlab-core' ), mlab_core_page_url( 'mlab-core-plugins' ), 'activate_plugins', __( 'Install', 'mlab-core' ) );
 	}
 	return $items;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — 2027-01-02
+
+- Die Seite „Plugins“ ist neu eine schlanke Liste: jedes Plugin mit Symbol, verständlichem Namen und einem Satz, was es macht, auf Deutsch, Englisch, Französisch und Italienisch.
+- Ist ein Filter leer, sagt die Seite das in einem Satz.
+
 ## 0.5.3 — 2027-01-01
 
 - Neue Versionen der MomentumLab-Plugins erscheinen jetzt nach wenigen Minuten in der Update-Liste von WordPress (Lizenz-Bibliothek 1.2.0).
